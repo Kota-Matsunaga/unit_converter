@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: 2026 Kota Matsunaga
+# SPDX-License-Identifier: BSD-3-Clause
+
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: ros:jazzy
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build package
+        run: |
+          mkdir -p /root/ros2_ws/src
+          ln -s "$GITHUB_WORKSPACE" /root/ros2_ws/src/unit_converter
+          source /opt/ros/jazzy/setup.bash
+          cd /root/ros2_ws
+          colcon build --packages-select unit_converter
+
+      - name: Run test.bash
+        run: |
+          bash /root/ros2_ws/src/unit_converter/test/test.bash /root
