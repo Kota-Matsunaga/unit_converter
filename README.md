@@ -16,7 +16,7 @@
 ## インストール・ビルド方法
 ```bash
 $ cd ~/ros2_ws/src
-$ git clone [https://github.com/Kota-Matsunaga/unit_converter.git](https://github.com/Kota-Matsunaga/unit_converter.git)
+$ git clone https://github.com/Kota-Matsunaga/unit_converter.git
 $ cd ~/ros2_ws
 $ colcon build --packages-select unit_converter
 $ source install/setup.bash
@@ -69,6 +69,11 @@ $ ros2 topic pub --once /input_value std_msgs/msg/Float64 "{data: 10.0}"
 $ ros2 run unit_converter unit_converter --ros-args -p mode:=kmh_to_ms
 ```
 
+## ノード
+- `unit_converter`：`mode` パラメータで指定された単位変換を行うノード
+  - 購読するトピック：`/input_value`（`std_msgs/msg/Float64`）
+  - 配信するトピック：`/output_value`（`std_msgs/msg/Float64`）
+
 ## パラメータ
 - `mode`（string、デフォルト：`deg_to_rad`）
   - `deg_to_rad`：度（deg）からラジアン（rad）へ変換する
@@ -90,4 +95,4 @@ $ echo $?
 
 ## 著作権・ライセンス
 - このソフトウェアパッケージは、3条項BSDライセンスの下、再頒布および使用が許可されます。詳細は `LICENSE` を参照してください。
-- © 2026 Kota-Matsunaga
+- © 2026 Kota Matsunaga

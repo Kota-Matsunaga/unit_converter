@@ -4,7 +4,7 @@
   <name>unit_converter</name>
   <version>0.0.0</version>
   <description>ROS 2 node that converts Float64 values between deg/rad and km/h/m/s units</description>
-  <maintainer email="s25c1102vh@chibatech.ac.jp">Kota-Matsunaga</maintainer>
+  <maintainer email="s25c1102vh@chibatech.ac.jp">Kota Matsunaga</maintainer>
   <license>BSD-3-Clause</license>
 
   <exec_depend>rclpy</exec_depend>
