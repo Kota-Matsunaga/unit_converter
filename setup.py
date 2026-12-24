@@ -24,6 +24,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'unit_converter = unit_converter.unit_converter:main',
         ],
     },
 )
