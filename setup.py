@@ -15,7 +15,7 @@ setup(
     zip_safe=True,
     maintainer='Kota-Matsunaga',
     maintainer_email='s25c1102vh@chibatech.ac.jp',
-    description='TODO: Package description',
+    description='ROS 2 node that converts Float64 values between deg/rad and km/h/m/s units',
     license='BSD-3-Clause',
     extras_require={
         'test': [
